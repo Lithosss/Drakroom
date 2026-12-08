@@ -1,0 +1,52 @@
+name: darkroom
+description: "Darkroom — Relay UI replica in Dart/Flutter"
+publish_to: "none"
+version: 1.4.0+6
+
+environment:
+  # liquid_glass_widgets needs Flutter 3.41 / Dart 3.5 or newer.
+  sdk: ">=3.11.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  # Pinned on purpose: 1.17.0 changed the default glass look inside a minor
+  # release, so upgrades need a changelog review.
+  liquid_glass_widgets: 1.17.2
+  xml: ^6.5.0
+  path_provider: ^2.1.6
+  network_info_plus: ^8.2.2
+  permission_handler: ^12.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  shaders:
+    - shaders/poster_swipe_blur.frag
+  assets:
+    - assets/samples/
+    - assets/brand/relay-icon.png
+    - assets/brand/relay-defocus.png
+    # The OFL text has to travel with the font it covers.
+    - assets/fonts/Prata-OFL.txt
+    - assets/fonts/NotoSerifSC-OFL.txt
+  fonts:
+    # Didot only ships on Apple platforms, and Android's font config aliases
+    # `Georgia` to `serif`, so the poster used to render in Noto Serif there.
+    # Prata (OFL, see assets/fonts/Prata-OFL.txt) is the bundled Didone;
+    # poster_page.dart keeps Didot first for iOS/macOS.
+    #
+    # Prata is a single static 400, so one file serves both the 58pt date and
+    # the 21pt lens line. Its cap height is 0.80em against Didot's 0.721em, so
+    # at the same point size it reads ~11% larger — see poster_page.dart.
+    - family: PosterSerif
+      fonts:
+        - asset: assets/fonts/Prata-Regular.ttf
+    - family: Relay Song
+      fonts:
+        - asset: assets/fonts/RelaySong-SemiBold.ttf
